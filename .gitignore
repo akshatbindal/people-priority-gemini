@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+peoples_priorities.db
+src/peoples_priorities.db
+downloads/
+.DS_Store
+.idea/
+.vscode/
+.gemini/

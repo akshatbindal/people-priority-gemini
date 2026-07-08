@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>People's Priorities — AI Constituency Ranking Platform</title>
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet.js Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-ranking-star logo-icon"></i>
+                <div class="logo-text">
+                    <h1>People's Priorities</h1>
+                    <span class="logo-tag">AI Constituency Ranking</span>
+                </div>
+            </div>
+            
+            <div class="db-status-card">
+                <div class="status-indicator {{ 'local' if use_local_db else 'gcp' }}"></div>
+                <div class="status-details">
+                    <p class="status-label">Database Mode</p>
+                    <p class="status-val">{{ 'Local SQLite' if use_local_db else 'GCP BigQuery' }}</p>
+                    <p class="status-meta">{{ 'peoples_priorities.db' if use_local_db else project_id + ':' + dataset_name }}</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- Filters Section -->
+                <div class="nav-section">
+                    <h3 class="nav-section-title">Filters</h3>
+                    
+                    <div class="form-group">
+                        <label for="filter-category"><i class="fa-solid fa-tags"></i> Category</label>
+                        <select id="filter-category" onchange="loadIssues()">
+                            <option value="">All Categories</option>
+                            <option value="roads">Roads & Transport</option>
+                            <option value="water">Water Supply</option>
+                            <option value="education">Education Infrastructure</option>
+                            <option value="health">Public Health</option>
+                            <option value="sanitation">Sanitation & Garbage</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filter-block"><i class="fa-solid fa-map-location-dot"></i> Block</label>
+                        <select id="filter-block" onchange="loadIssues()">
+                            <option value="">All Blocks</option>
+                            {% for block in blocks %}
+                            <option value="{{ block }}">{{ block }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tuner Section -->
+                <div class="nav-section">
+                    <div class="tuner-header">
+                        <h3 class="nav-section-title">Priority Algorithm Tuner</h3>
+                        <button class="tooltip-btn" onclick="resetWeights()"><i class="fa-solid fa-rotate-left"></i></button>
+                    </div>
+                    <p class="tuner-desc">Adjust weights to re-prioritize issues dynamically.</p>
+                    
+                    <div class="tuner-sliders">
+                        <div class="slider-group">
+                            <div class="slider-label-row">
+                                <span>Citizen Demand</span>
+                                <span id="val-demand">35%</span>
+                            </div>
+                            <input type="range" id="weight-demand" min="0" max="100" value="35" class="tuner-slider" oninput="updateSliderLabels()">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-label-row">
+                                <span>Socioeconomic Deprivation</span>
+                                <span id="val-deprivation">35%</span>
+                            </div>
+                            <input type="range" id="weight-deprivation" min="0" max="100" value="35" class="tuner-slider" oninput="updateSliderLabels()">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-label-row">
+                                <span>Population Density</span>
+                                <span id="val-density">15%</span>
+                            </div>
+                            <input type="range" id="weight-density" min="0" max="100" value="15" class="tuner-slider" oninput="updateSliderLabels()">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-label-row">
+                                <span>Investment Gap</span>
+                                <span id="val-investment">15%</span>
+                            </div>
+                            <input type="range" id="weight-investment" min="0" max="100" value="15" class="tuner-slider" oninput="updateSliderLabels()">
+                        </div>
+
+                        <div class="weight-total-warning" id="weight-warning" style="display: none;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Weights must total 100% (Current: <span id="weight-total-sum">100</span>%)
+                        </div>
+
+                        <button class="apply-btn" onclick="applyWeights()">
+                            <i class="fa-solid fa-calculator"></i> Re-Calculate Rankings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Tools -->
+                <div class="nav-section tools-section">
+                    <h3 class="nav-section-title">Admin Utilities</h3>
+                    <button class="reset-db-btn" onclick="resetDemoData()">
+                        <i class="fa-solid fa-trash-can"></i> Clear Submissions DB
+                    </button>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h2>Varanasi Constituency Dashboard</h2>
+                    <p class="tagline">Providing transparent, data-driven prioritization recommendations for Development Works.</p>
+                </div>
+                <div class="topbar-right">
+                    <div class="admin-badge">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span>MP Office Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Metrics row -->
+            <section class="metrics-row">
+                <div class="metric-card">
+                    <div class="metric-icon demand-color"><i class="fa-solid fa-users"></i></div>
+                    <div class="metric-details">
+                        <h4 id="metric-grievances">0</h4>
+                        <p>Total Complaints Ingested</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon clusters-color"><i class="fa-solid fa-object-group"></i></div>
+                    <div class="metric-details">
+                        <h4 id="metric-issues">0</h4>
+                        <p>Deduplicated Issues</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon sector-color"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <div class="metric-details">
+                        <h4 id="metric-top-sector">N/A</h4>
+                        <p>Top Priorities Category</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon status-color"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="metric-details">
+                        <h4 id="metric-utilization">0</h4>
+                        <p>MPLADS Historical projects</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid Content -->
+            <div class="content-grid">
+                <!-- Left: Issues List -->
+                <section class="issues-panel">
+                    <div class="panel-header">
+                        <h3>Ranked Issue Shortlist</h3>
+                        <span class="issues-count" id="issues-list-count">0 Issues</span>
+                    </div>
+                    
+                    <div class="issues-list" id="issues-list-container">
+                        <!-- Loading spinner -->
+                        <div class="loading-state">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <p>Loading ranked priority list...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right: Map and Data Summary -->
+                <section class="details-panel">
+                    <div class="map-card">
+                        <div class="panel-header">
+                            <h3>Constituency Hotspots Map</h3>
+                        </div>
+                        <div id="map"></div>
+                    </div>
+                    
+                    <div class="scoring-explanation-card">
+                        <h3>Scoring Logic Overview</h3>
+                        <p>Grievances are consolidated into unique issues. The priority score combines:</p>
+                        <ul>
+                            <li><strong>Citizen Demand (35%):</strong> Quantity and urgency of incoming complaints.</li>
+                            <li><strong>Socioeconomic Deprivation (35%):</strong> Sector specific local gap index (0-1) from Census/NITI Aayog data.</li>
+                            <li><strong>Density Impact (15%):</strong> Population density, ensuring high-impact ward priority.</li>
+                            <li><strong>Investment Gap (15%):</strong> Boosts wards that haven't received MPLADS funding in that sector for 3+ years.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Drilldown Modal -->
+    <div class="modal-overlay" id="drilldown-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-category-badge" id="modal-category">Water</span>
+                    <h3 id="modal-title">Broken Water Pipe at Sevapuri</h3>
+                    <p class="modal-subtitle" id="modal-location"><i class="fa-solid fa-location-dot"></i> Sevapuri block, Kapsethi Bazar</p>
+                </div>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-grid">
+                    <!-- Clustered Issue Details -->
+                    <div class="modal-summary-panel">
+                        <div class="score-breakdown-card">
+                            <div class="breakdown-score-row">
+                                <span>AI Priority Score</span>
+                                <span class="breakdown-score-val" id="modal-score">84.5</span>
+                            </div>
+                            <div class="justification-box">
+                                <div class="justification-header">
+                                    <i class="fa-solid fa-brain gemini-icon-small"></i>
+                                    <span>Gemini priority explanation</span>
+                                </div>
+                                <p id="modal-justification">...</p>
+                            </div>
+                        </div>
+
+                        <div class="block-stats-card">
+                            <h4>Local Wards/Block Context</h4>
+                            <div class="stat-row">
+                                <span>Block Population</span>
+                                <span id="modal-stat-pop">228,400</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Density (sq km)</span>
+                                <span id="modal-stat-density">760 / km²</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Sector Deprivation Index</span>
+                                <span id="modal-stat-deprivation">0.70</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Raw Submissions Timeline -->
+                    <div class="modal-evidence-panel">
+                        <h4>Evidence File Log (<span id="modal-evidence-count">0</span> citizen submissions)</h4>
+                        <div class="evidence-timeline" id="modal-evidence-container">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script imports -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

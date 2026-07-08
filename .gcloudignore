@@ -1,0 +1,13 @@
+.gcloudignore
+.git
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+.gemini/
+peoples_priorities.db
+src/peoples_priorities.db
+downloads/
+C:/Users/
+d:/

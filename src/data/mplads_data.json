@@ -1,0 +1,92 @@
+[
+  {
+    "project_id": "MPLADS-DL-2023-001",
+    "block_name": "Sangam Vihar",
+    "category": "water",
+    "description": "Installation of drinking water tankers and pipelines in Sangam Vihar Block L",
+    "sanctioned_amount_inr": 4500000,
+    "sanction_year": 2023,
+    "status": "Completed"
+  },
+  {
+    "project_id": "MPLADS-DL-2024-002",
+    "block_name": "Sangam Vihar",
+    "category": "sanitation",
+    "description": "Construction of community toilet complex in Sangam Vihar Block K",
+    "sanctioned_amount_inr": 1500000,
+    "sanction_year": 2024,
+    "status": "Completed"
+  },
+  {
+    "project_id": "MPLADS-DL-2025-003",
+    "block_name": "Hauz Khas",
+    "category": "health",
+    "description": "Upgradation of medical facilities at Hauz Khas Mohalla Clinic",
+    "sanctioned_amount_inr": 2500000,
+    "sanction_year": 2025,
+    "status": "Ongoing"
+  },
+  {
+    "project_id": "MPLADS-DL-2024-004",
+    "block_name": "Hauz Khas",
+    "category": "roads",
+    "description": "Installation of LED street lights and CCTV in Hauz Khas village lanes",
+    "sanctioned_amount_inr": 1200000,
+    "sanction_year": 2024,
+    "status": "Completed"
+  },
+  {
+    "project_id": "MPLADS-DL-2024-005",
+    "block_name": "Saket",
+    "category": "education",
+    "description": "Smart classroom boards for government senior secondary school Saket",
+    "sanctioned_amount_inr": 800000,
+    "sanction_year": 2024,
+    "status": "Completed"
+  },
+  {
+    "project_id": "MPLADS-DL-2023-006",
+    "block_name": "Saket",
+    "category": "roads",
+    "description": "Repair of link road from Saket Metro station to Saket Court",
+    "sanctioned_amount_inr": 3200000,
+    "sanction_year": 2023,
+    "status": "Completed"
+  },
+  {
+    "project_id": "MPLADS-DL-2025-007",
+    "block_name": "Mehrauli",
+    "category": "sanitation",
+    "description": "Sewage pipeline replacement near Mehrauli Archaeological Park road",
+    "sanctioned_amount_inr": 2800000,
+    "sanction_year": 2025,
+    "status": "Ongoing"
+  },
+  {
+    "project_id": "MPLADS-DL-2023-008",
+    "block_name": "Mehrauli",
+    "category": "health",
+    "description": "Equipment supply to Primary Dispensary in Mehrauli Ward 1",
+    "sanctioned_amount_inr": 1100000,
+    "sanction_year": 2023,
+    "status": "Completed"
+  },
+  {
+    "project_id": "MPLADS-DL-2024-009",
+    "block_name": "Kalkaji",
+    "category": "roads",
+    "description": "Interlocking tiles and drainage tiling in Kalkaji Extension block",
+    "sanctioned_amount_inr": 1800000,
+    "sanction_year": 2024,
+    "status": "Completed"
+  },
+  {
+    "project_id": "MPLADS-DL-2025-010",
+    "block_name": "Vasant Vihar",
+    "category": "education",
+    "description": "Establishment of library in Government Boys Senior Secondary School Vasant Vihar",
+    "sanctioned_amount_inr": 900000,
+    "sanction_year": 2025,
+    "status": "Completed"
+  }
+]

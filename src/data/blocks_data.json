@@ -1,0 +1,62 @@
+[
+  {
+    "block_name": "Saket",
+    "population": 550000,
+    "density": 9200,
+    "deprivation_water": 0.25,
+    "deprivation_health": 0.15,
+    "deprivation_education": 0.10,
+    "deprivation_roads": 0.30,
+    "deprivation_sanitation": 0.35
+  },
+  {
+    "block_name": "Hauz Khas",
+    "population": 420000,
+    "density": 12400,
+    "deprivation_water": 0.15,
+    "deprivation_health": 0.10,
+    "deprivation_education": 0.05,
+    "deprivation_roads": 0.20,
+    "deprivation_sanitation": 0.25
+  },
+  {
+    "block_name": "Mehrauli",
+    "population": 680000,
+    "density": 8100,
+    "deprivation_water": 0.45,
+    "deprivation_health": 0.30,
+    "deprivation_education": 0.20,
+    "deprivation_roads": 0.40,
+    "deprivation_sanitation": 0.45
+  },
+  {
+    "block_name": "Sangam Vihar",
+    "population": 850000,
+    "density": 24000,
+    "deprivation_water": 0.85,
+    "deprivation_health": 0.55,
+    "deprivation_education": 0.45,
+    "deprivation_roads": 0.65,
+    "deprivation_sanitation": 0.80
+  },
+  {
+    "block_name": "Kalkaji",
+    "population": 350000,
+    "density": 10800,
+    "deprivation_water": 0.30,
+    "deprivation_health": 0.20,
+    "deprivation_education": 0.15,
+    "deprivation_roads": 0.25,
+    "deprivation_sanitation": 0.40
+  },
+  {
+    "block_name": "Vasant Vihar",
+    "population": 220000,
+    "density": 7400,
+    "deprivation_water": 0.20,
+    "deprivation_health": 0.10,
+    "deprivation_education": 0.08,
+    "deprivation_roads": 0.15,
+    "deprivation_sanitation": 0.20
+  }
+]

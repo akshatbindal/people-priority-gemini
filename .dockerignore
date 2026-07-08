@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.gcloudignore
+.gemini/
+peoples_priorities.db
+src/peoples_priorities.db
+downloads/
