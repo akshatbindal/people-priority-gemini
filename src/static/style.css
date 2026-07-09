@@ -1,29 +1,29 @@
 /* --- Reset & Base Variables --- */
 :root {
-    --bg-app: #090D1A;
-    --bg-card: rgba(22, 28, 45, 0.7);
-    --bg-card-hover: rgba(29, 37, 59, 0.95);
-    --bg-sidebar: #0E1326;
+    --bg-app: #080c16;
+    --bg-card: #111827;
+    --bg-card-hover: #1f2937;
+    --bg-sidebar: #0f172a;
     
-    --border-color: rgba(255, 255, 255, 0.08);
-    --border-accent: rgba(99, 102, 241, 0.25);
+    --border-color: rgba(255, 255, 255, 0.05);
+    --border-accent: rgba(14, 165, 233, 0.2);
     
-    --text-primary: #F3F4F6;
-    --text-secondary: #9CA3AF;
-    --text-muted: #6B7280;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
     
-    --color-primary: #6366F1;       /* Indigo */
-    --color-primary-glow: rgba(99, 102, 241, 0.4);
-    --color-secondary: #8B5CF6;     /* Purple */
+    --color-primary: #0ea5e9;       /* Sky Blue */
+    --color-primary-glow: rgba(14, 165, 233, 0.25);
+    --color-secondary: #0284c7;     /* Ocean Blue */
     
     /* Urgency Colors */
-    --color-critical: #EF4444;      /* Red */
-    --color-high: #F59E0B;          /* Amber */
-    --color-medium: #3B82F6;        /* Blue */
-    --color-low: #10B981;           /* Emerald */
+    --color-critical: #ef4444;      /* Red */
+    --color-high: #f97316;          /* Orange */
+    --color-medium: #0ea5e9;        /* Sky Blue */
+    --color-low: #10b981;           /* Emerald */
     
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {

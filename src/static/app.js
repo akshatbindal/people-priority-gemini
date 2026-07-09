@@ -17,7 +17,7 @@ function initMap() {
     map = L.map('map', {
         zoomControl: false,
         attributionControl: false
-    }).setView([25.35, 82.9], 10);
+    }).setView([28.5355, 77.2090], 12);
     
     // Add Zoom Control at top right
     L.control.zoom({ position: 'topright' }).addTo(map);
